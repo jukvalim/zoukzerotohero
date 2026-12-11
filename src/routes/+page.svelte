@@ -2,6 +2,7 @@
 	import { m } from '$lib/paraglide/messages.js';
 	import ZoukLinks from '$lib/ZoukLinks.svelte';
 	import TryOutSaturday from '$lib/TryOutSaturday.svelte';
+	import BasicsCourse from '$lib/BasicsCourse.svelte';
 	import { TRY_OUT_FACEBOOK_URL } from '$lib/tryOutSaturday';
 	import beginners_course_image from '$lib/assets/images/beginners_course.jpeg';
 </script>
@@ -31,25 +32,26 @@
 	</div>
 </TryOutSaturday>
 
-<hr class="my-8" />
+<BasicsCourse>
+	<hr class="my-8" />
 
-<h2 class="mb-4 text-xl font-bold md:text-2xl">{m.beginners_course_title()}</h2>
-<div class="flex flex-col">
-
+	<h2 class="mb-4 text-xl font-bold md:text-2xl">{m.beginners_course_title()}</h2>
+	<div class="flex flex-col">
 		<p class="mb-2">
 			{m.beginners_course_description()}
 			<a href="/basics" class="underline">
 				{m.beginners_course_link_text()}
 			</a>
 		</p>
-	<a href="/basics">
-		<img
-			src={beginners_course_image}
-			alt="Basics course"
-			class="w-full rounded-lg shadow-lg md:w-1/2"
-		/>
-	</a>
-</div>
+		<a href="/basics">
+			<img
+				src={beginners_course_image}
+				alt="Basics course"
+				class="w-full rounded-lg shadow-lg md:w-1/2"
+			/>
+		</a>
+	</div>
+</BasicsCourse>
 
 <hr class="my-8" />
 
