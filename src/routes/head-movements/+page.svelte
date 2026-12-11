@@ -19,7 +19,7 @@
 	<meta property="og:title" content="Head Movements Course" />
 	<meta
 		property="og:description"
-		content="Learn Brazilian Zouk Head Movements, six weeks course. Monday evenings, 28 September – 2 November."
+		content="Learn Brazilian Zouk Head Movements, eight weeks course. Monday evenings, 25 January – 15 March 2027."
 	/>
 	<meta property="og:url" content="https://zoukzerotohero.com/head-movements" />
 	<meta property="og:image" content={head_movements_image} />
@@ -63,7 +63,7 @@
 <h2 class="mt-8 text-xl font-bold md:text-2xl">What You'll Get</h2>
 
 <ul>
-	<li>6 structured weekly classes (1.5 hours each, Mondays)</li>
+	<li>8 structured weekly classes (1.5 hours each, Mondays)</li>
 	<li>Recap videos after each class</li>
 	<li>Personalized feedback</li>
 </ul>
@@ -72,21 +72,16 @@
 
 <ul>
 	<li><b>Teachers:</b> Jukka and Anna</li>
-	<li><b>Course dates:</b> Mondays, 28 September &ndash; 2 November</li>
-	<li><b>Duration:</b> 6 weeks</li>
+	<li><b>Course dates:</b> Mondays, 25 January &ndash; 15 March 2027</li>
+	<li><b>Duration:</b> 8 weeks</li>
 	<li><b>Time:</b> Mondays, 19:30-21:00</li>
 	<li>
 		<b>Location:</b> <a href="https://www.helsinkidancecentral.com/">Helsinki Dance Central</a>,
 		Sörnaisten Rantatie 33 C, 4th Floor
 	</li>
 	<li><b>Teaching language:</b> English</li>
-	<li><b>Price:</b> 130€, couple registration 240€</li>
+	<li><b>Price:</b> 175€, couple registration 320€</li>
 </ul>
-
-<p class="mt-4">
-	<b>Note:</b> Head Movements II continues straight after this course, same time, same place.
-	<a href="/head-movements-2" class="underline">Registration is open</a>.
-</p>
 
 {#if isRegistrationOpen}
 	<h2 class="mt-8 mb-6 text-xl font-bold md:text-2xl">Sign up Now</h2>
@@ -103,7 +98,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class="rounded-md bg-blue-600 px-6 py-3 text-center font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-blue-700"
-				>👉 Register as a follower <span class="text-base font-normal opacity-90">(130€)</span></a
+				>👉 Register as a follower <span class="text-base font-normal opacity-90">(175€)</span></a
 			>
 		{/if}
 
@@ -118,7 +113,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class="rounded-md bg-blue-600 px-6 py-3 text-center font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-blue-700"
-				>👉 Register as a leader <span class="text-base font-normal opacity-90">(130€)</span></a
+				>👉 Register as a leader <span class="text-base font-normal opacity-90">(175€)</span></a
 			>
 		{/if}
 
@@ -133,12 +128,12 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class="rounded-md bg-blue-600 px-6 py-3 text-center font-medium whitespace-nowrap text-white transition-colors duration-200 hover:bg-blue-700"
-				>👉 Couple registration <span class="text-base font-normal opacity-90">(240€)</span></a
+				>👉 Couple registration <span class="text-base font-normal opacity-90">(320€)</span></a
 			>
 		{/if}
 	</div>
 {:else}
-	<p class="mt-8 text-lg">Registration is closed.</p>
+	<p class="mt-8 text-lg">Registration will open soon!</p>
 {/if}
 
 <!--

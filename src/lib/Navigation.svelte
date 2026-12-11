@@ -16,10 +16,10 @@
 
 	// Courses sub-navigation items. Inactive courses stay listed, but they are no longer open for registration.
 	const coursesItems = [
-		{ href: '/basics', key: 'navigation.basics' as const, inactive: true },
-		{ href: '/more-dance', key: 'navigation.more-dance' as const, inactive: false },
-		{ href: '/head-movements', key: 'navigation.head-movements' as const, inactive: true },
-		{ href: '/head-movements-2', key: 'navigation.head-movements-2' as const, inactive: false }
+		{ href: '/basics', key: 'navigation.basics' as const, inactive: false },
+		{ href: '/more-dance', key: 'navigation.more-dance' as const, inactive: true },
+		{ href: '/head-movements', key: 'navigation.head-movements' as const, inactive: false },
+		{ href: '/head-movements-2', key: 'navigation.head-movements-2' as const, inactive: true }
 	] as const;
 
 	function toggleMobileMenu() {

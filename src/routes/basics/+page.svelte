@@ -42,18 +42,18 @@
 
 	// Registration & early bird configuration
 	const isRegistrationOpen = false;
-	const earlyBirdDeadline = 'Sunday, September 6th';
-	const isEarlyBirdActive = false; // Set to false when early bird period ends
+	const earlyBirdDeadline = 'Thursday, December 31st, 2026';
+	const isEarlyBirdActive = true; // Set to false when early bird period ends
 
 	// Pricing structure
 	const pricing = {
 		stepIn: {
-			earlyBird: { individual: 190, couple: 340 },
-			regular: { individual: 220, couple: 400 }
+			earlyBird: { individual: 260, couple: 460 },
+			regular: { individual: 300, couple: 540 }
 		},
 		allIn: {
-			earlyBird: { individual: 270, couple: 500 },
-			regular: { individual: 300, couple: 560 }
+			earlyBird: { individual: 370, couple: 680 },
+			regular: { individual: 410, couple: 760 }
 		}
 	};
 
@@ -133,7 +133,7 @@
 	<meta property="og:title" content="From Zero to Zouk - Brazilian Zouk Basics Course" />
 	<meta
 		property="og:description"
-		content="Learn to social dance in 6 weeks. Monday evenings starting September 28th, no partner needed."
+		content="Learn to social dance in 8 weeks. Monday evenings starting January 25th 2027, no partner needed."
 	/>
 	<meta property="og:url" content="https://zoukzerotohero.com/basics" />
 	<meta property="og:image" content={partner_pose_landscape} />
@@ -163,7 +163,7 @@
 				{chosenHeadline}
 			</h2>
 			<p class="mx-auto max-w-3xl text-xl text-gray-600 md:text-2xl">
-				Learn to Social Dance in 6 Weeks &mdash; Even If You've Never Danced Before
+				Learn to Social Dance in 8 Weeks &mdash; Even If You've Never Danced Before
 			</p>
 		</div>
 
@@ -222,7 +222,7 @@
 
 			<div class="mb-4">
 				<p class="text-lg font-medium text-gray-700">
-					<span class="font-bold text-red-600">Starts Monday, September 28th</span>
+					<span class="font-bold text-red-600">Starts Monday, January 25th, 2027</span>
 				</p>
 			</div>
 
@@ -237,7 +237,7 @@
 				</div>
 			{:else}
 				<div class="mx-auto max-w-lg rounded-xl border-2 border-blue-200 bg-white/80 p-6 shadow-lg backdrop-blur">
-					<p class="mb-2 text-xl font-bold text-blue-800">Registration is closed</p>
+					<p class="mb-2 text-xl font-bold text-blue-800">Registration will open soon!</p>
 				</div>
 			{/if}
 		</div>
@@ -259,9 +259,9 @@
 					<span class="font-bold">Schedule</span>
 				</div>
 				<ul class="space-y-2 text-blue-700">
-					<li><b>Start date:</b> Monday, September 28th</li>
-					<li><b>End date:</b> Monday, November 2nd</li>
-					<li><b>Duration:</b> 6 weeks</li>
+					<li><b>Start date:</b> Monday, January 25th, 2027</li>
+					<li><b>End date:</b> Monday, March 15th, 2027</li>
+					<li><b>Duration:</b> 8 weeks</li>
 					<li><b>Time:</b> Mondays, 18:00-19:30</li>
 				</ul>
 			</div>
@@ -362,7 +362,7 @@
 	<p class="text-lg leading-relaxed">
 		Whether you're a complete beginner, have some experience but social dancing is still a challenge
 		or a dancer from another style, this course is designed to get you confidently social dancing in
-		just six weeks. No partner needed. No previous experience required. Just curiosity, a
+		just eight weeks. No partner needed. No previous experience required. Just curiosity, a
 		willingness to try, and a bit of consistency.
 	</p>
 </div>
@@ -380,7 +380,7 @@
 			<ul class="space-y-2 text-green-700">
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span><b>6 structured weekly classes</b> (1.5 hours each, Mondays)</span>
+					<span><b>8 structured weekly classes</b> (1.5 hours each, Mondays)</span>
 				</li>
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
@@ -443,7 +443,7 @@
 					<span class="font-semibold text-purple-800">Zouk'o'Saturdays</span>
 				</div>
 				<p class="text-sm text-purple-700">
-					<a href="/zouk-o-saturday" class="underline">6 additional sessions</a> (1.5 hours of drop-in classes + 1.5 hours of social dancing each)
+					<a href="/zouk-o-saturday" class="underline">8 additional sessions</a> (1.5 hours of drop-in classes + 1.5 hours of social dancing each)
 				</p>
 			</div>
 			<div class="rounded-lg border border-purple-200 bg-white/50 p-4">
@@ -588,7 +588,7 @@
 
 	{#if !isRegistrationOpen}
 		<div class="mb-8 rounded-xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 p-8">
-			<p class="mb-4 text-2xl font-bold text-blue-800">Registration is closed</p>
+			<p class="mb-4 text-2xl font-bold text-blue-800">Registration will open soon!</p>
 		</div>
 	{:else}
 	<!--
@@ -693,7 +693,7 @@
 					<ul class="mb-6 space-y-2 text-gray-700">
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							Weekly Monday classes (6 weeks)
+							Weekly Monday classes (8 weeks)
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
@@ -740,7 +740,7 @@
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							<span><a href="/zouk-o-saturday" target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a> (6 additional sessions)</span>
+							<span><a href="/zouk-o-saturday" target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a> (8 additional sessions)</span>
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
