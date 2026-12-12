@@ -11,12 +11,12 @@
 	// Fixed headline
 	const chosenHeadline = 'Brazilian Zouk Basics Course';
 
-	const stepInLeaderUrl = 'https://holvi.com/shop/zoukzerotohero/product/c57c1886edf2fbcfea22e24da01a0a56/';
-	const stepInFollowerUrl = 'https://holvi.com/shop/zoukzerotohero/product/5497a46be0fc444446b93369496af8d9/';
-	const stepInCoupleUrl = 'https://holvi.com/shop/zoukzerotohero/product/3ef57520bf3c52174ee08e587233347d/';
-	const allInLeaderUrl = 'https://holvi.com/shop/zoukzerotohero/product/36ede3a2beb3911ae22c3f19531c1ac7/';
-	const allInFollowerUrl = 'https://holvi.com/shop/zoukzerotohero/product/f0e63ed07991e09da40328ed81ba4a30/';
-	const allInCoupleUrl = 'https://holvi.com/shop/zoukzerotohero/product/acd644197a1f670483dbeecf1eb76be0/';
+	const stepInLeaderUrl = 'https://holvi.com/shop/zoukzerotohero/product/6cc6f15f265702e3257e92c023a21a2b/';
+	const stepInFollowerUrl = 'https://holvi.com/shop/zoukzerotohero/product/cf2861d03bb085e3fb5cfe9458e271bd/';
+	const stepInCoupleUrl = 'https://holvi.com/shop/zoukzerotohero/product/736b59357238fbada22b856b0f97f949/';
+	const allInLeaderUrl = 'https://holvi.com/shop/zoukzerotohero/product/111a195cefd15a9e2f7b51d94f425bd9/';
+	const allInFollowerUrl = 'https://holvi.com/shop/zoukzerotohero/product/e55f28a17bbf939520ed30f82c31eb1a/';
+	const allInCoupleUrl = 'https://holvi.com/shop/zoukzerotohero/product/40fc05fb4c5c2f16f220df170c90ea9a/';
 
 	function buildUrlWithUtm(baseUrl: string, searchParams: URLSearchParams): string {
 		const utm = new URLSearchParams();
@@ -41,7 +41,7 @@
 	let isTeacherModalOpen = $state(false);
 
 	// Registration & early bird configuration
-	const isRegistrationOpen = false;
+	const isRegistrationOpen = true;
 	const earlyBirdDeadline = 'Thursday, December 31st, 2026';
 	const isEarlyBirdActive = true; // Set to false when early bird period ends
 
