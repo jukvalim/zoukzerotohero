@@ -41,7 +41,7 @@
 <h2 class="mb-4 text-xl font-bold md:text-2xl">Expand your knowledge of Brazilian Zouk Basics and foundations</h2>
 
 <p class="mb-4">
-	After completing the basics I (From Zero to Zouk) course, you will have a solid foundation of the basics of Brazilian Zouk.
+	After completing the basics I (Zouk Zero to Hero Basics) course, you will have a solid foundation of the basics of Brazilian Zouk.
 	This course will help you expand your knowledge and foundations with new variations and techniques.
 </p>
 
@@ -173,7 +173,7 @@
 <!-- FAQ Accordion -->
 <Accordion title="Do I need to take Basics I first?" analyticsEvent="BasicsIPrerequisiteAccordionOpen">
 	<p class="mb-4 text-lg">
-		It's also possible to take this course without doing Basics I (From Zero to Zouk) first, if you have previous experience with Zouk from elsewhere.
+		It's also possible to take this course without doing Basics I (Zouk Zero to Hero Basics) first, if you have previous experience with Zouk from elsewhere.
 	</p>
 	<p class="text-lg">
 		If you're struggling with decision on which to take, for most people taking Basics I first is a good idea &mdash;
