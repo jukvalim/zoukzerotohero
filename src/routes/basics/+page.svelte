@@ -129,8 +129,8 @@
 </script>
 
 <svelte:head>
-	<title>From Zero to Zouk - {chosenHeadline}</title>
-	<meta property="og:title" content="From Zero to Zouk - Brazilian Zouk Basics Course" />
+	<title>Zouk Zero to Hero Basics - {chosenHeadline}</title>
+	<meta property="og:title" content="Zouk Zero to Hero Basics - Brazilian Zouk Basics Course" />
 	<meta
 		property="og:description"
 		content="Learn to social dance in 8 weeks. Monday evenings starting January 25th 2027, no partner needed."
@@ -157,7 +157,7 @@
 			<h1
 				class="mb-4 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-4xl font-bold text-transparent md:text-6xl lg:text-7xl"
 			>
-				From Zero to Zouk
+				Zouk Zero to Hero Basics
 			</h1>
 			<h2 class="mb-4 text-2xl font-bold text-gray-800 md:text-3xl">
 				{chosenHeadline}

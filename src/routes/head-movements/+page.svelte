@@ -145,7 +145,7 @@
 
 <p>
 	Would you like to help us grow the Zouk community? Invite your friends to our <a href="/beginners"
-		>Zero to Zouk beginner course</a
+		>Zouk Zero to Hero Basics</a
 	> and you'll get a 20€ discount for the head movements course.
 </p>
 
@@ -162,7 +162,7 @@
 		</ul>
 	</li>
 	<li>
-		The person who signed up for Zero to Zouk beginner course gets:
+		The person who signed up for Zouk Zero to Hero Basics gets:
 		<ul>
 			<li>A <b>30€ discount</b> on the course price</li>
 			<li>They get to learn Brazilian Zouk!</li>
