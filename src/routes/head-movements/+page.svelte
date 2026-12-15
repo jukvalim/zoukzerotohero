@@ -1,17 +1,17 @@
 <script lang="ts">
 	import head_movements_image from '$lib/assets/images/head_movement.jpg';
 
-	const isRegistrationOpen = false;
-	const followerRegistrationsSoldOut = true;
+	const isRegistrationOpen = true;
+	const followerRegistrationsSoldOut = false;
 	const leaderRegistrationsSoldOut = false;
-	const coupleRegistrationsSoldOut = true;
+	const coupleRegistrationsSoldOut = false;
 
 	const followerUrl =
-		'https://holvi.com/shop/zoukzerotohero/product/972dddaf602ec6ca76014d9cdd45dff5/';
+		'https://holvi.com/shop/zoukzerotohero/product/ffe5962a9122f8f7da1b9a6ac4104a08/';
 	const leaderUrl =
-		'https://holvi.com/shop/zoukzerotohero/product/fea624e897187e49d55993b2cde7eb90/';
+		'https://holvi.com/shop/zoukzerotohero/product/6e02cdab12fa42054c3e564c26c3a2ae/';
 	const coupleUrl =
-		'https://holvi.com/shop/zoukzerotohero/product/17b3fe332632fb256ca3c85b34c05a79/';
+		'https://holvi.com/shop/zoukzerotohero/product/81b71db12b87c55092d18f09a6589e4b/';
 </script>
 
 <svelte:head>
