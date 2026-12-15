@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { normalizePathname } from '$lib/site';
 
 	const links = [
 		{
 			href: '/community-guidelines',
+			localize: true,
 			title: m['links.guidelines']()
 		},
 		{
@@ -43,8 +46,9 @@
 <ul class="space-y-2">
 	{#each links as link}
 		<li>
-			<a href={link.href}>{link.title}</a>{#if link.extraInfo}&nbsp;<span
-					class="text-sm text-gray-500">({link.extraInfo})</span
+			<a href={link.localize ? normalizePathname(localizeHref(link.href)) : link.href}
+				>{link.title}</a
+			>{#if link.extraInfo}&nbsp;<span class="text-sm text-gray-500">({link.extraInfo})</span
 				>{/if}
 		</li>
 	{/each}

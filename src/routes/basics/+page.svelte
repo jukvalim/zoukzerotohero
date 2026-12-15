@@ -7,6 +7,8 @@
 	import TryOutSaturday from '$lib/TryOutSaturday.svelte';
 	import { TRY_OUT_FACEBOOK_URL } from '$lib/tryOutSaturday';
 	import { BASICS_REGISTRATION_HASH, isEarlyBirdActive as checkEarlyBirdActive } from '$lib/basicsCourse';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { absoluteUrl } from '$lib/site';
 	import { onMount } from 'svelte';
 
 	// Fixed headline
@@ -141,7 +143,7 @@
 		property="og:description"
 		content="Learn to social dance in 8 weeks. Monday evenings starting January 25th 2027, no partner needed."
 	/>
-	<meta property="og:url" content="https://zoukzerotohero.com/basics" />
+	<meta property="og:url" content={absoluteUrl(localizeHref('/basics'))} />
 	<meta property="og:image" content={partner_pose_landscape} />
 </svelte:head>
 
@@ -417,7 +419,7 @@
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
 					<span
-						><a href="/community-guidelines" target="_blank" rel="noopener" class="underline"
+						><a href={localizeHref('/community-guidelines')} target="_blank" rel="noopener" class="underline"
 							>Inclusive, welcoming community</a
 						> + WhatsApp group</span
 					>
@@ -450,7 +452,7 @@
 					<span class="font-semibold text-purple-800">Zouk'o'Saturdays</span>
 				</div>
 				<p class="text-sm text-purple-700">
-					<a href="/zouk-o-saturday" class="underline">8 additional sessions</a> (1.5 hours of drop-in classes + 1.5 hours of social dancing each)
+					<a href={localizeHref('/zouk-o-saturday')} class="underline">8 additional sessions</a> (1.5 hours of drop-in classes + 1.5 hours of social dancing each)
 				</p>
 			</div>
 			<div class="rounded-lg border border-purple-200 bg-white/50 p-4">
@@ -539,7 +541,7 @@
 			<div class="text-center">
 				<div class="mb-2 text-3xl font-bold text-green-600">15</div>
 				<div class="text-green-700">
-					Extra <a href="/zouk-o-saturday" target="_blank" rel="noopener" class="underline"
+					Extra <a href={localizeHref('/zouk-o-saturday')} target="_blank" rel="noopener" class="underline"
 						>Zouk'o'Saturday</a
 					> drop-in and social dancing hours
 				</div>
@@ -755,7 +757,7 @@
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							<span><a href="/zouk-o-saturday" target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a> (8 additional sessions)</span>
+							<span><a href={localizeHref('/zouk-o-saturday')} target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a> (8 additional sessions)</span>
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
@@ -905,7 +907,7 @@
 >
 	<p class="mb-2 text-lg">
 		No. You don't have to attend all the
-		<a href="/zouk-o-saturday" target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a
+		<a href={localizeHref('/zouk-o-saturday')} target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a
 		>. They are included, but how many you attend is up to you.
 	</p>
 

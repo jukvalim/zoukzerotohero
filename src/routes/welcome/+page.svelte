@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { normalizePathname } from '$lib/site';
 	import ZoukLinks from '$lib/ZoukLinks.svelte';
 	import { getZoukOSaturdayFacebookUrl } from '$lib/tryOutSaturday';
 	import { onMount } from 'svelte';
@@ -32,7 +34,7 @@
 
 <ul class="space-y-2 mb-8">
 	<li>
-		<a href="/basics">
+		<a href={normalizePathname(localizeHref('/basics'))}>
 			{m['welcome.basics_zzh']()}
 		</a>
 		{m['welcome.basics_zzh_description']()}

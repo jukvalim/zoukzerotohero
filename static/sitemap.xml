@@ -1,27 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+	xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
 	<url>
 		<loc>https://zoukzerotohero.com/</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/" />
 	</url>
 	<url>
 		<loc>https://zoukzerotohero.com/basics</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/basics" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/basics" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/basics" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en/basics</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/basics" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/basics" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/basics" />
 	</url>
 	<url>
 		<loc>https://zoukzerotohero.com/zouk-o-saturday</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/zouk-o-saturday" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/zouk-o-saturday" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/zouk-o-saturday" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en/zouk-o-saturday</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/zouk-o-saturday" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/zouk-o-saturday" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/zouk-o-saturday" />
 	</url>
 	<url>
 		<loc>https://zoukzerotohero.com/who-are-we</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/who-are-we" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/who-are-we" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/who-are-we" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en/who-are-we</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/who-are-we" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/who-are-we" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/who-are-we" />
 	</url>
 	<url>
 		<loc>https://zoukzerotohero.com/community-guidelines</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/community-guidelines" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/community-guidelines" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/community-guidelines" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en/community-guidelines</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/community-guidelines" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/community-guidelines" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/community-guidelines" />
 	</url>
 	<url>
 		<loc>https://zoukzerotohero.com/head-movements</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/head-movements" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/head-movements" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/head-movements" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en/head-movements</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/head-movements" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/head-movements" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/head-movements" />
 	</url>
 	<url>
 		<loc>https://zoukzerotohero.com/head-movements-2</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/head-movements-2" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/head-movements-2" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/head-movements-2" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en/head-movements-2</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/head-movements-2" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/head-movements-2" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/head-movements-2" />
 	</url>
 	<url>
 		<loc>https://zoukzerotohero.com/more-dance</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/more-dance" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/more-dance" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/more-dance" />
+	</url>
+	<url>
+		<loc>https://zoukzerotohero.com/en/more-dance</loc>
+		<xhtml:link rel="alternate" hreflang="fi" href="https://zoukzerotohero.com/more-dance" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://zoukzerotohero.com/en/more-dance" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://zoukzerotohero.com/more-dance" />
 	</url>
 </urlset>

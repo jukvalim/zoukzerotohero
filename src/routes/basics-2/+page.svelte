@@ -1,6 +1,8 @@
 <script lang="ts">
 	import partner_pose_landscape from '$lib/assets/images/partner_pose_landscape.jpg';
 	import { Accordion } from '$lib';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { absoluteUrl } from '$lib/site';
 
 	const followerUrl =
 		'https://holvi.com/shop/zoukzerotohero/product/041564b8333fecc84de61d1f4c67ee70/';
@@ -32,7 +34,7 @@
 	<title>Brazilian Zouk Basics Course II</title>
 	<meta property="og:title" content="Brazilian Zouk Basics Course II" />
 	<meta property="og:description" content="Brazilian Zouk Basics II, six weeks course. Monday evenings, 9 November – 14 December." />
-	<meta property="og:url" content="https://zoukzerotohero.com/basics-2" />
+	<meta property="og:url" content={absoluteUrl(localizeHref('/basics-2'))} />
 	<meta property="og:image" content={partner_pose_landscape} />
 </svelte:head>
 
