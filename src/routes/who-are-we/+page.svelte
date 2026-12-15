@@ -6,6 +6,14 @@
 	import Introduction from '$lib/Introduction.svelte';
 </script>
 
+<svelte:head>
+	<title>{m['seo.who_are_we_title']()}</title>
+	<meta name="description" content={m['seo.who_are_we_description']()} />
+	<meta property="og:title" content={m['seo.who_are_we_title']()} />
+	<meta property="og:description" content={m['seo.who_are_we_description']()} />
+	<meta property="og:url" content="https://zoukzerotohero.com/who-are-we" />
+</svelte:head>
+
 <h1 class="mb-4 md:text-4xl text-2xl font-bold">{m['who_are_we.who_are_we_title']()}</h1>
 <p class="mb-2">
 	{m['who_are_we.who_are_we_description_1']()}
@@ -13,7 +21,7 @@
 
 <p class="mb-8">
 	{m['who_are_we.who_are_we_description_2']()}
-	<a href="mailto:jukka@zoukzerotohero.fi"> jukka@zoukzerotohero.fi &#9993; </a>
+	<a href="mailto:jukka@zoukzerotohero.com"> jukka@zoukzerotohero.com &#9993; </a>
 </p>
 
 <section class="space-y-12">
@@ -26,7 +34,7 @@
 		</p>
 		<p class="">
 			{m['who_are_we.jukka_3']()}
-			<a href="mailto:jukka@zoukzerotohero.fi"> jukka@zoukzerotohero.fi &#9993; </a>
+			<a href="mailto:jukka@zoukzerotohero.com"> jukka@zoukzerotohero.com &#9993; </a>
 		</p>
 	</Introduction>
 

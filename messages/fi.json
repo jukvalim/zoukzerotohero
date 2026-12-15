@@ -122,11 +122,26 @@
 		"title": "Courses",
 		"description": "Courses are a way for dance schools to teach dance. They are a way for dance schools to teach dance. They are a way for dance schools to teach dance."
 	},
-	"beginners_course_description": "Peruskurssimme alkaa maanantaina 25.1.2027.",
+	"beginners_course_description": "Zouk Zero to Hero aloittelijakurssi alkaa maanantaina 25.1.2027.",
 	"beginners_course_link_text": "Lue lisää!",
 	"brazilian_zouk_youtube_playlist_link_text": "Katso miltä brasilialainen zouk näyttää.",
-	"beginners_course_title": "Peruskurssi",
+	"beginners_course_title": "Zouk Zero to Hero aloittelijakurssi",
+	"beginners_course_schedule": "Maanantaisin 18:00–19:30, 8 viikkoa, alkaa 25.1.2027",
+	"beginners_course_location": "Helsinki Dance Central (Sörnäisten Rantatie 33 C)",
+	"beginners_course_requirements": "Omaa tanssiparia tai aiempaa kokemusta ei tarvita",
+	"beginners_course_price": "Hinta alkaen 260 € early bird (Step In / hlö; normaalihinta 300 €)",
+	"beginners_course_early_bird": "Early bird -hinta voimassa 31.12.2026 asti",
+	"beginners_course_payment_benefits": "Epassi & Edenred käyvät",
+	"beginners_course_register": "Ilmoittaudu",
 	"try_zouk_saturday_title": "Kokeile zoukia tänä lauantaina 26.9.",
 	"try_zouk_saturday_description": "Tule kokeilemaan brasilialaista zoukia Jukan ja Annan kanssa Zouk'o'Saturdayssa. Aikaisempaa kokemusta tai omaa tanssiparia ei tarvita.",
-	"try_zouk_saturday_link": "Facebook-tapahtuman tiedot"
+	"try_zouk_saturday_link": "Facebook-tapahtuman tiedot",
+	"seo": {
+		"home_title": "Zouk Zero to Hero | Brasilialainen zouk Helsingissä – aloittelijakurssi",
+		"home_description": "Zouk Zero to Hero järjestää brasilialaisen zoukin tanssikursseja ja sosiaalitansseja Helsingissä. Aloittelijakurssi maanantaisin – ei paria tai kokemusta tarvita.",
+		"zouk_o_saturday_title": "Zouk'o'Saturday | Brasilialainen zouk – drop-in ja sosiaalitanssit Helsingissä",
+		"zouk_o_saturday_description": "Zouk'o'Saturday: lauantain drop-in-tunnit ja sosiaalitanssit Helsinki Dance Centralissa. Aloittelijat tervetulleita, omaa paria ei tarvita.",
+		"who_are_we_title": "Keitä me olemme? | Zouk Zero to Hero – brasilialainen zouk Helsingissä",
+		"who_are_we_description": "Tutustu Zouk Zero to Heron opettajiin ja järjestäjiin Helsingissä. Brasilialaisen zoukin kursseja ja tapahtumia aloittelijoille ja kokeneemmille."
+	}
 }

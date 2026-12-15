@@ -6,6 +6,7 @@
 	import { Introduction, Accordion, Modal } from '$lib';
 	import TryOutSaturday from '$lib/TryOutSaturday.svelte';
 	import { TRY_OUT_FACEBOOK_URL } from '$lib/tryOutSaturday';
+	import { BASICS_REGISTRATION_HASH, isEarlyBirdActive as checkEarlyBirdActive } from '$lib/basicsCourse';
 	import { onMount } from 'svelte';
 
 	// Fixed headline
@@ -40,10 +41,10 @@
 	// State for teacher modal
 	let isTeacherModalOpen = $state(false);
 
-	// Registration & early bird configuration
+	// Registration & early bird configuration (deadline lives in basicsCourse.ts)
 	const isRegistrationOpen = true;
 	const earlyBirdDeadline = 'Thursday, December 31st, 2026';
-	const isEarlyBirdActive = true; // Set to false when early bird period ends
+	let isEarlyBirdActive = $state(checkEarlyBirdActive());
 
 	// Pricing structure
 	const pricing = {
@@ -66,6 +67,7 @@
 	let allInCoupleUrlFinal = $state(allInCoupleUrl);
 
 	onMount(() => {
+		isEarlyBirdActive = checkEarlyBirdActive();
 		try {
 			// URL building with UTM parameters
 			const params = new URLSearchParams(window.location.search);
@@ -112,7 +114,7 @@
 	}
 
 	function scrollToRegistration() {
-		const element = document.getElementById('ready-to-join');
+		const element = document.getElementById(BASICS_REGISTRATION_HASH);
 		if (element) {
 			element.scrollIntoView({ behavior: 'smooth' });
 		}
@@ -130,6 +132,10 @@
 
 <svelte:head>
 	<title>Zouk Zero to Hero Basics - {chosenHeadline}</title>
+	<meta
+		name="description"
+		content="Brazilian Zouk beginner course in Helsinki. Mondays 18:00–19:30, 8 weeks from January 25th 2027. No partner needed. Early bird from €260."
+	/>
 	<meta property="og:title" content="Zouk Zero to Hero Basics - Brazilian Zouk Basics Course" />
 	<meta
 		property="og:description"
@@ -297,6 +303,7 @@
 						<li><b>All In package</b>: €{pricing.allIn.regular.individual} (individual), €{pricing.allIn.regular.couple} (couple), includes Saturday classes & socials and money-back guarantee</li>
 					{/if}
 					<li>Lower prices for couple registration</li>
+					<li class="font-medium text-green-800">Epassi &amp; Edenred accepted</li>
 					{#if isRegistrationOpen}
 						<li>More details available when choosing package</li>
 					{/if}
@@ -580,11 +587,19 @@
 -->
 
 <!-- Ready to Join Section -->
-<div id="ready-to-join" class="mb-12 text-center">
+<div id={BASICS_REGISTRATION_HASH} class="mb-12 text-center">
 	<h2 class="mb-6 text-2xl font-bold md:text-3xl">
 		<span class="mr-3 inline-block rounded-full bg-purple-100 p-2">🔗</span>
 		Ready to Join?
 	</h2>
+
+	<div class="mb-6 rounded-xl border border-green-200 bg-green-50 p-4">
+		<p class="font-medium text-green-800">
+			Epassi &amp; Edenred accepted —
+			<a href="mailto:jukka@zoukzerotohero.com" class="underline">email us</a>
+			for payment details.
+		</p>
+	</div>
 
 	{#if !isRegistrationOpen}
 		<div class="mb-8 rounded-xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 p-8">
