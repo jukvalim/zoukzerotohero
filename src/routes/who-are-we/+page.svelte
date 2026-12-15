@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { absoluteUrl } from '$lib/site';
 	import jukka from '$lib/assets/images/jukka.jpg';
 	import kristina from '$lib/assets/images/kristina.jpg';
 	import anna from '$lib/assets/images/anna.jpg';
@@ -11,7 +13,7 @@
 	<meta name="description" content={m['seo.who_are_we_description']()} />
 	<meta property="og:title" content={m['seo.who_are_we_title']()} />
 	<meta property="og:description" content={m['seo.who_are_we_description']()} />
-	<meta property="og:url" content="https://zoukzerotohero.com/who-are-we" />
+	<meta property="og:url" content={absoluteUrl(localizeHref('/who-are-we'))} />
 </svelte:head>
 
 <h1 class="mb-4 md:text-4xl text-2xl font-bold">{m['who_are_we.who_are_we_title']()}</h1>

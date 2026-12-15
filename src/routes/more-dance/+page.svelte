@@ -1,5 +1,7 @@
 <script lang="ts">
 	import partner_pose_landscape from '$lib/assets/images/partner_pose_landscape.jpg';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { absoluteUrl } from '$lib/site';
 
 	const isRegistrationOpen = true;
 	const followerRegistrationsSoldOut = false;
@@ -21,7 +23,7 @@
 		property="og:description"
 		content="Body movement, style and flavor for Brazilian Zouk. Six weeks, Mondays 9 November – 14 December."
 	/>
-	<meta property="og:url" content="https://zoukzerotohero.com/more-dance" />
+	<meta property="og:url" content={absoluteUrl(localizeHref('/more-dance'))} />
 	<meta property="og:image" content={partner_pose_landscape} />
 </svelte:head>
 

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import head_movements_image from '$lib/assets/images/head_movement.jpg';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { absoluteUrl } from '$lib/site';
 
 	const isRegistrationOpen = true;
 	const followerRegistrationsSoldOut = false;
@@ -21,7 +23,7 @@
 		property="og:description"
 		content="Learn Brazilian Zouk Head Movements, eight weeks course. Monday evenings, 25 January – 15 March 2027."
 	/>
-	<meta property="og:url" content="https://zoukzerotohero.com/head-movements" />
+	<meta property="og:url" content={absoluteUrl(localizeHref('/head-movements'))} />
 	<meta property="og:image" content={head_movements_image} />
 </svelte:head>
 
@@ -144,8 +146,8 @@
 </h2>
 
 <p>
-	Would you like to help us grow the Zouk community? Invite your friends to our <a href="/beginners"
-		>Zouk Zero to Hero Basics</a
+	Would you like to help us grow the Zouk community? Invite your friends to our <a
+		href={localizeHref('/beginners')}>Zouk Zero to Hero Basics</a
 	> and you'll get a 20€ discount for the head movements course.
 </p>
 

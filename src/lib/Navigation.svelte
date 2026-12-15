@@ -1,11 +1,17 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { m } from '$lib/paraglide/messages.js';
+	import { deLocalizeUrl, localizeHref } from '$lib/paraglide/runtime';
+	import { normalizePathname } from '$lib/site';
+
+	function hrefFor(path: string): string {
+		return normalizePathname(localizeHref(path));
+	}
 
 	let mobileMenuOpen = $state(false);
 	let coursesDropdownOpen = $state(false);
 
-	// Navigation items configuration
+	// Navigation items configuration (delocalized paths; localizeHref applied at render)
 	const navigationItems = [
 		{ href: '/', key: 'navigation.home' as const },
 		/*{ href: '/welcome', key: 'navigation.welcome' as const },*/
@@ -21,6 +27,8 @@
 		{ href: '/head-movements', key: 'navigation.head-movements' as const, inactive: false },
 		{ href: '/head-movements-2', key: 'navigation.head-movements-2' as const, inactive: true }
 	] as const;
+
+	let currentPath = $derived(deLocalizeUrl($page.url).pathname);
 
 	function toggleMobileMenu() {
 		mobileMenuOpen = !mobileMenuOpen;
@@ -39,11 +47,11 @@
 	}
 
 	function isActive(href: string): boolean {
-		return $page.url.pathname === href;
+		return currentPath === href;
 	}
 
 	function isCoursesActive(): boolean {
-		return $page.url.pathname.startsWith('/courses') || $page.url.pathname.startsWith('/beginners');
+		return currentPath.startsWith('/courses') || currentPath.startsWith('/beginners') || currentPath.startsWith('/basics') || currentPath.startsWith('/head-movements') || currentPath.startsWith('/more-dance');
 	}
 
 	function getActiveClasses(href: string): string {
@@ -60,7 +68,7 @@
 		if (e.key === ' ') {
 			e.preventDefault();
 			closeMobileMenu();
-			window.location.href = href;
+			window.location.href = hrefFor(href);
 		}
 	}
 
@@ -73,7 +81,7 @@
 <nav class="hidden items-center space-x-6 md:flex">
 	{#each navigationItems as { href, key }}
 		<a
-			{href}
+			href={hrefFor(href)}
 			class="flex items-center transition-colors hover:text-gray-600 {getActiveClasses(href)}"
 		>
 			{#if key === 'navigation.home'}
@@ -108,7 +116,7 @@
 			>
 				{#each coursesItems as { href, key, inactive }}
 					<a
-						{href}
+						href={hrefFor(href)}
 						class="block px-4 py-2 text-sm transition-colors hover:bg-gray-100 {isActive(href)
 							? 'bg-blue-50 font-semibold text-blue-600'
 							: inactive
@@ -166,7 +174,7 @@
 			<nav class="flex flex-col space-y-4">
 				{#each navigationItems as { href, key }, index}
 					<a
-						{href}
+						href={hrefFor(href)}
 						class="flex items-center py-2 transition-colors hover:text-gray-600 {index === 0
 							? 'border-b border-gray-200'
 							: ''}"
@@ -191,7 +199,7 @@
 					<div class="ml-4 space-y-2">
 						{#each coursesItems as { href, key, inactive }}
 							<a
-								{href}
+								href={hrefFor(href)}
 								class="block py-1 transition-colors hover:text-gray-600"
 								class:text-gray-800={!isActive(href) && !inactive}
 								class:text-gray-400={!isActive(href) && inactive}

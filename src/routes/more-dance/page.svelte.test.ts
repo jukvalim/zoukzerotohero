@@ -8,7 +8,7 @@ describe('/more-dance/+page.svelte', () => {
 		render(Page);
 
 		const heading = page.getByRole('heading', { level: 1 });
-		await expect.element(heading).toHaveTextContent('More Dance to Your Zouk Course');
+		await expect.element(heading).toHaveTextContent('More Dance to Your Zouk!');
 	});
 
 	it('should link to open Holvi registrations', async () => {

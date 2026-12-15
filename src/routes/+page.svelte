@@ -1,11 +1,17 @@
 <script lang="ts">
 	import { m } from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
 	import ZoukLinks from '$lib/ZoukLinks.svelte';
 	import TryOutSaturday from '$lib/TryOutSaturday.svelte';
 	import BasicsCourse from '$lib/BasicsCourse.svelte';
 	import EarlyBird from '$lib/EarlyBird.svelte';
 	import { TRY_OUT_FACEBOOK_URL } from '$lib/tryOutSaturday';
-	import { BASICS_REGISTRATION_HREF } from '$lib/basicsCourse';
+	import { getBasicsRegistrationHref } from '$lib/basicsCourse';
+	import { absoluteUrl, normalizePathname } from '$lib/site';
+
+	function hrefFor(path: string): string {
+		return normalizePathname(localizeHref(path));
+	}
 	import beginners_course_image from '$lib/assets/images/beginners_course.jpeg';
 </script>
 
@@ -14,7 +20,7 @@
 	<meta name="description" content={m['seo.home_description']()} />
 	<meta property="og:title" content={m['seo.home_title']()} />
 	<meta property="og:description" content={m['seo.home_description']()} />
-	<meta property="og:url" content="https://zoukzerotohero.com/" />
+	<meta property="og:url" content={absoluteUrl(hrefFor('/'))} />
 </svelte:head>
 
 <div class="flex items-center mb-4">
@@ -60,16 +66,16 @@
 		<p class="mb-4 text-sm text-gray-700">{m.beginners_course_payment_benefits()}</p>
 		<div class="mb-4 flex flex-wrap items-center gap-4">
 			<a
-				href={BASICS_REGISTRATION_HREF}
+				href={getBasicsRegistrationHref()}
 				class="inline-block rounded-full bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-3 font-bold text-white shadow-md transition-all duration-300 hover:scale-105 hover:from-blue-600 hover:to-blue-700 hover:shadow-lg"
 			>
 				{m.beginners_course_register()}
 			</a>
-			<a href="/basics" class="underline">
+			<a href={hrefFor('/basics')} class="underline">
 				{m.beginners_course_link_text()}
 			</a>
 		</div>
-		<a href="/basics">
+		<a href={hrefFor('/basics')}>
 			<img
 				src={beginners_course_image}
 				alt="Basics course"

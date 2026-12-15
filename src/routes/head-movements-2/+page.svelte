@@ -1,5 +1,7 @@
 <script lang="ts">
 	import head_movements_image from '$lib/assets/images/head_movement.jpg';
+	import { localizeHref } from '$lib/paraglide/runtime';
+	import { absoluteUrl } from '$lib/site';
 
 	const isRegistrationOpen = true;
 	const followerRegistrationsSoldOut = true;
@@ -21,7 +23,7 @@
 		property="og:description"
 		content="More challenging Brazilian Zouk head movements. Six weeks, Mondays 9 November – 14 December."
 	/>
-	<meta property="og:url" content="https://zoukzerotohero.com/head-movements-2" />
+	<meta property="og:url" content={absoluteUrl(localizeHref('/head-movements-2'))} />
 	<meta property="og:image" content={head_movements_image} />
 </svelte:head>
 
@@ -32,7 +34,7 @@
 <p class="mb-4">
 	In this course, we'll dive into less fundamental and more challenging head movement variations.
 	The course continues from where the
-	<a href="/head-movements" class="underline">previous head movements course</a> stopped.
+	<a href={localizeHref('/head-movements')} class="underline">previous head movements course</a> stopped.
 </p>
 
 <div class="flex flex-col items-center">
