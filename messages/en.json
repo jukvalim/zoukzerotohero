@@ -124,11 +124,26 @@
 		"title": "Courses",
 		"description": "Courses are a way for dance schools to teach dance. They are a way for dance schools to teach dance. They are a way for dance schools to teach dance."
 	},
-	"beginners_course_description": "Our basics course starts on Monday, January 25th, 2027.",
+	"beginners_course_description": "Zouk Zero to Hero Basics starts on Monday, January 25th, 2027.",
 	"beginners_course_link_text": "Learn more!",
-	"beginners_course_title": "Basics Course",
+	"beginners_course_title": "Zouk Zero to Hero Basics",
+	"beginners_course_schedule": "Mondays 18:00–19:30, 8 weeks, starting 25.1.2027",
+	"beginners_course_location": "Helsinki Dance Central (Sörnäisten Rantatie 33 C)",
+	"beginners_course_requirements": "No partner or previous experience needed",
+	"beginners_course_price": "From €260 early bird (Step In per person; normal €300)",
+	"beginners_course_early_bird": "Early-bird pricing ends 31 Dec 2026",
+	"beginners_course_payment_benefits": "Epassi & Edenred accepted",
+	"beginners_course_register": "Register",
 	"brazilian_zouk_youtube_playlist_link_text": "Have a look at how Brazilian Zouk looks like.",
 	"try_zouk_saturday_title": "Try Zouk this Saturday, 26.9",
 	"try_zouk_saturday_description": "Come try Brazilian Zouk with Jukka and Anna at Zouk'o'Saturday. No previous experience or partner needed.",
-	"try_zouk_saturday_link": "Facebook event details"
+	"try_zouk_saturday_link": "Facebook event details",
+	"seo": {
+		"home_title": "Zouk Zero to Hero | Brazilian Zouk in Helsinki – Beginner Course",
+		"home_description": "Zouk Zero to Hero organizes Brazilian Zouk dance classes and socials in Helsinki. Beginner course on Mondays — no partner or experience needed.",
+		"zouk_o_saturday_title": "Zouk'o'Saturday | Brazilian Zouk Drop-in Classes & Socials in Helsinki",
+		"zouk_o_saturday_description": "Zouk'o'Saturday: Saturday drop-in classes and social dancing at Helsinki Dance Central. Beginners welcome, no partner needed.",
+		"who_are_we_title": "Who are we? | Zouk Zero to Hero – Brazilian Zouk in Helsinki",
+		"who_are_we_description": "Meet the Zouk Zero to Hero teachers and organizers in Helsinki. Brazilian Zouk courses and events for beginners and beyond."
+	}
 }
