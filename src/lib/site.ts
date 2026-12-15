@@ -1,4 +1,9 @@
-/** Production origin used for canonical, hreflang, og:url, and sitemap. */
+/**
+ * Production origin used for canonical, hreflang, og:url, and sitemap.
+ * English home canonical is `${SITE_ORIGIN}/en` (no trailing slash), matching
+ * Finnish paths. On Render, `scripts/ensure-en-index.mjs` also writes
+ * `build/en/index.html` so both `/en` and `/en/` serve that page.
+ */
 export const SITE_ORIGIN = 'https://zoukzerotohero.com';
 
 /** Paths included in the public sitemap (Finnish base paths). */
