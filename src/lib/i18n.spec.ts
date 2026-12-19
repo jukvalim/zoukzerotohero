@@ -67,6 +67,38 @@ describe('URL locale helpers', () => {
 	});
 });
 
+describe('basics course bilingual copy', () => {
+	const EXACT_NO_PARTNER_PHRASE = 'Omaa tanssiparia tai aiempaa kokemusta ei tarvita';
+
+	it('uses the required Finnish no-partner/experience phrase', async () => {
+		const { readFileSync } = await import('node:fs');
+		const fi = JSON.parse(readFileSync(join(process.cwd(), 'messages/fi.json'), 'utf8'));
+		expect(fi.beginners_course_requirements).toBe(EXACT_NO_PARTNER_PHRASE);
+		expect(fi.basics.benefit_no_partner).toBe(EXACT_NO_PARTNER_PHRASE);
+		expect(fi.basics.benefit_no_experience).toBe(EXACT_NO_PARTNER_PHRASE);
+		expect(fi.basics.course_description).toContain(EXACT_NO_PARTNER_PHRASE);
+		expect(fi.seo.basics_description).toContain(EXACT_NO_PARTNER_PHRASE);
+		expect(fi.seo.basics_og_description).toContain(EXACT_NO_PARTNER_PHRASE);
+	});
+
+	it('keeps the contact email on .com in Finnish and English basics copy', async () => {
+		const { readFileSync } = await import('node:fs');
+		const page = readFileSync(join(process.cwd(), 'src/routes/basics/+page.svelte'), 'utf8');
+		expect(page).toContain('jukka@zoukzerotohero.com');
+		expect(page).not.toContain('jukka@zoukzerotohero.fi');
+		expect(page).toContain(`id={BASICS_REGISTRATION_HASH}`);
+		expect(page).not.toContain('disableFinnish');
+	});
+
+	it('no longer marks /basics as Finnish-disabled', async () => {
+		const { existsSync } = await import('node:fs');
+		expect(existsSync(join(process.cwd(), 'src/routes/basics/+page.ts'))).toBe(false);
+		// Other English-only course pages stay disabled.
+		expect(existsSync(join(process.cwd(), 'src/routes/basics-2/+page.ts'))).toBe(true);
+		expect(existsSync(join(process.cwd(), 'src/routes/head-movements/+page.ts'))).toBe(true);
+	});
+});
+
 describe('Render English home layout (post-build)', () => {
 	const enHtml = join(process.cwd(), 'build', 'en.html');
 	const enIndex = join(process.cwd(), 'build', 'en', 'index.html');

@@ -7,12 +7,10 @@
 	import TryOutSaturday from '$lib/TryOutSaturday.svelte';
 	import { TRY_OUT_FACEBOOK_URL } from '$lib/tryOutSaturday';
 	import { BASICS_REGISTRATION_HASH, isEarlyBirdActive as checkEarlyBirdActive } from '$lib/basicsCourse';
+	import { m } from '$lib/paraglide/messages.js';
 	import { localizeHref } from '$lib/paraglide/runtime';
 	import { absoluteUrl } from '$lib/site';
 	import { onMount } from 'svelte';
-
-	// Fixed headline
-	const chosenHeadline = 'Brazilian Zouk Basics Course';
 
 	const stepInLeaderUrl = 'https://holvi.com/shop/zoukzerotohero/product/6cc6f15f265702e3257e92c023a21a2b/';
 	const stepInFollowerUrl = 'https://holvi.com/shop/zoukzerotohero/product/cf2861d03bb085e3fb5cfe9458e271bd/';
@@ -34,7 +32,6 @@
 		return `${baseUrl}${sep}${qs}`;
 	}
 
-
 	// State for registration flow
 	let selectedRole: string | null = $state(null); // 'leader', 'follower', or 'couple'
 	let selectedPackage: string | null = $state(null); // 'step-in' or 'all-in'
@@ -45,7 +42,7 @@
 
 	// Registration & early bird configuration (deadline lives in basicsCourse.ts)
 	const isRegistrationOpen = true;
-	const earlyBirdDeadline = 'Thursday, December 31st, 2026';
+	const earlyBirdDeadline = m['basics.early_bird_deadline']();
 	let isEarlyBirdActive = $state(checkEarlyBirdActive());
 
 	// Pricing structure
@@ -81,6 +78,16 @@
 			allInCoupleUrlFinal = buildUrlWithUtm(allInCoupleUrl, params);
 		} catch {}
 	});
+
+	function roleLabel(role: string | null): string {
+		if (role === 'couple') return m['basics.role_couple']();
+		if (role === 'leader') return m['basics.role_leader']();
+		return m['basics.role_follower']();
+	}
+
+	function packageLabel(packageType: string | null): string {
+		return packageType === 'step-in' ? m['basics.package_step_in']() : m['basics.package_all_in']();
+	}
 
 	// Function to select role
 	function selectRole(role: string) {
@@ -133,20 +140,13 @@
 </script>
 
 <svelte:head>
-	<title>Zouk Zero to Hero Basics - {chosenHeadline}</title>
-	<meta
-		name="description"
-		content="Brazilian Zouk beginner course in Helsinki. Mondays 18:00–19:30, 8 weeks from January 25th 2027. No partner needed. Early bird from €260."
-	/>
-	<meta property="og:title" content="Zouk Zero to Hero Basics - Brazilian Zouk Basics Course" />
-	<meta
-		property="og:description"
-		content="Learn to social dance in 8 weeks. Monday evenings starting January 25th 2027, no partner needed."
-	/>
+	<title>{m['seo.basics_title']()}</title>
+	<meta name="description" content={m['seo.basics_description']()} />
+	<meta property="og:title" content={m['seo.basics_title']()} />
+	<meta property="og:description" content={m['seo.basics_og_description']()} />
 	<meta property="og:url" content={absoluteUrl(localizeHref('/basics'))} />
 	<meta property="og:image" content={partner_pose_landscape} />
 </svelte:head>
-
 
 <!-- Hero Section -->
 <div
@@ -165,13 +165,13 @@
 			<h1
 				class="mb-4 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-4xl font-bold text-transparent md:text-6xl lg:text-7xl"
 			>
-				Zouk Zero to Hero Basics
+				{m['basics.brand_title']()}
 			</h1>
 			<h2 class="mb-4 text-2xl font-bold text-gray-800 md:text-3xl">
-				{chosenHeadline}
+				{m['basics.headline']()}
 			</h2>
 			<p class="mx-auto max-w-3xl text-xl text-gray-600 md:text-2xl">
-				Learn to Social Dance in 8 Weeks &mdash; Even If You've Never Danced Before
+				{m['basics.tagline']()}
 			</p>
 		</div>
 
@@ -182,7 +182,7 @@
 			>
 				<div class="flex flex-col items-center">
 					<span class="mb-2 text-3xl">💃</span>
-					<span class="font-semibold text-gray-800">No Partner Needed</span>
+					<span class="font-semibold text-gray-800">{m['basics.benefit_no_partner']()}</span>
 				</div>
 			</div>
 			<div
@@ -190,7 +190,7 @@
 			>
 				<div class="flex flex-col items-center">
 					<span class="mb-2 text-3xl">👣</span>
-					<span class="font-semibold text-gray-800">No previous dance experience needed</span>
+					<span class="font-semibold text-gray-800">{m['basics.benefit_no_experience']()}</span>
 				</div>
 			</div>
 			<div
@@ -198,7 +198,7 @@
 			>
 				<div class="flex flex-col items-center">
 					<span class="mb-2 text-3xl">🌟</span>
-					<span class="font-semibold text-gray-800">Structured learning in classes & support videos</span>
+					<span class="font-semibold text-gray-800">{m['basics.benefit_structured']()}</span>
 				</div>
 			</div>
 		</div>
@@ -209,10 +209,10 @@
 			<TryOutSaturday>
 				<div class="mb-6 rounded-xl border-2 border-orange-200 bg-gradient-to-r from-orange-50 to-yellow-50 p-4">
 					<p class="mb-3 text-lg font-medium text-orange-800">
-						<span class="font-bold text-orange-600">🎉 Want to try Zouk with Jukka and Anna?</span>
+						<span class="font-bold text-orange-600">🎉 {m['basics.try_out_title']()}</span>
 					</p>
 					<p class="mb-4 text-sm text-orange-700">
-						Join us this Saturday, 26.9, at Zouk'o'Saturday — a great way to get a taste before the course starts.
+						{m['basics.try_out_description']()}
 					</p>
 					<a
 						href={TRY_OUT_FACEBOOK_URL}
@@ -222,7 +222,7 @@
 					>
 						<span class="flex items-center justify-center">
 							<span class="mr-2">🎪</span>
-							Zouk'o'Saturday — event details
+							{m['basics.try_out_link']()}
 						</span>
 					</a>
 				</div>
@@ -230,7 +230,7 @@
 
 			<div class="mb-4">
 				<p class="text-lg font-medium text-gray-700">
-					<span class="font-bold text-red-600">Starts Monday, January 25th, 2027</span>
+					<span class="font-bold text-red-600">{m['basics.starts']()}</span>
 				</p>
 			</div>
 
@@ -240,12 +240,12 @@
 						onclick={scrollToRegistration}
 						class="plausible-event-name=TopRegistrationClick w-full rounded-full bg-gradient-to-r from-blue-500 to-blue-600 px-8 py-4 font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:from-blue-600 hover:to-blue-700 hover:shadow-2xl"
 					>
-						Register Now
+						{m['basics.register_now']()}
 					</button>
 				</div>
 			{:else}
 				<div class="mx-auto max-w-lg rounded-xl border-2 border-blue-200 bg-white/80 p-6 shadow-lg backdrop-blur">
-					<p class="mb-2 text-xl font-bold text-blue-800">Registration will open soon!</p>
+					<p class="mb-2 text-xl font-bold text-blue-800">{m['basics.registration_opens_soon']()}</p>
 				</div>
 			{/if}
 		</div>
@@ -256,7 +256,7 @@
 <div class="mb-12">
 	<h2 class="mb-6 text-center text-2xl font-bold md:text-3xl">
 		<span class="mr-3 inline-block rounded-full bg-blue-100 p-2">🗓️</span>
-		Course Details
+		{m['basics.course_details_title']()}
 	</h2>
 
 	<div class="rounded-xl border border-blue-200 bg-blue-50 p-6">
@@ -264,28 +264,28 @@
 			<div>
 				<div class="mb-3 flex items-center">
 					<span class="mr-3 text-xl">📅</span>
-					<span class="font-bold">Schedule</span>
+					<span class="font-bold">{m['basics.schedule_label']()}</span>
 				</div>
 				<ul class="space-y-2 text-blue-700">
-					<li><b>Start date:</b> Monday, January 25th, 2027</li>
-					<li><b>End date:</b> Monday, March 15th, 2027</li>
-					<li><b>Duration:</b> 8 weeks</li>
-					<li><b>Time:</b> Mondays, 18:00-19:30</li>
+					<li><b>{m['basics.start_date_label']()}</b> {m['basics.start_date_value']()}</li>
+					<li><b>{m['basics.end_date_label']()}</b> {m['basics.end_date_value']()}</li>
+					<li><b>{m['basics.duration_label']()}</b> {m['basics.duration_value']()}</li>
+					<li><b>{m['basics.time_label']()}</b> {m['basics.time_value']()}</li>
 				</ul>
 			</div>
 			<div>
 				<div class="mb-3 flex items-center">
 					<span class="mr-3 text-xl">📍</span>
-					<span class="font-bold">Location & Team</span>
+					<span class="font-bold">{m['basics.location_team_label']()}</span>
 				</div>
 				<ul class="space-y-2 text-blue-700">
-					<li><b>Location:</b> Helsinki Dance Central, Sörnäisten Rantatie 33 C, 4th Floor</li>
-					<li><b>Teachers:</b> Jukka & Anna
+					<li><b>{m['basics.location_label']()}</b> {m['basics.location_value']()}</li>
+					<li><b>{m['basics.teachers_label']()}</b> {m['basics.teachers_names']()}
 						<button
 							onclick={openTeacherModal}
 							class="ml-2 text-blue-600 underline hover:text-blue-800"
 						>
-							Learn more
+							{m['basics.learn_more']()}
 						</button>
 					</li>
 				</ul>
@@ -293,21 +293,42 @@
 			<div>
 				<div class="mb-3 flex items-center">
 					<span class="mr-3 text-xl">💰</span>
-					<span class="font-bold">Price</span>
+					<span class="font-bold">{m['basics.price_label']()}</span>
 				</div>
 				<ul class="space-y-2 text-blue-700">
 					{#if isEarlyBirdActive}
-						<li><b>Early bird price</b> until {earlyBirdDeadline}</li>
-						<li><b>Step In package</b>: <span class="line-through">€{pricing.stepIn.regular.individual}</span> €{pricing.stepIn.earlyBird.individual} (individual), <span class="line-through">€{pricing.stepIn.regular.couple}</span> €{pricing.stepIn.earlyBird.couple} (couple)</li>
-						<li><b>All In package</b>: <span class="line-through">€{pricing.allIn.regular.individual}</span> €{pricing.allIn.earlyBird.individual} (individual), <span class="line-through">€{pricing.allIn.regular.couple}</span> €{pricing.allIn.earlyBird.couple} (couple), includes Saturday classes & socials and money-back guarantee</li>
+						<li><b>{m['basics.early_bird_until']({ deadline: earlyBirdDeadline })}</b></li>
+						<li>
+							<b>{m['basics.step_in_package_label']()}</b>:
+							<span class="line-through">€{pricing.stepIn.regular.individual}</span>
+							€{pricing.stepIn.earlyBird.individual} ({m['basics.price_individual']()}),
+							<span class="line-through">€{pricing.stepIn.regular.couple}</span>
+							€{pricing.stepIn.earlyBird.couple} ({m['basics.price_couple']()})
+						</li>
+						<li>
+							<b>{m['basics.all_in_package_label']()}</b>:
+							<span class="line-through">€{pricing.allIn.regular.individual}</span>
+							€{pricing.allIn.earlyBird.individual} ({m['basics.price_individual']()}),
+							<span class="line-through">€{pricing.allIn.regular.couple}</span>
+							€{pricing.allIn.earlyBird.couple} ({m['basics.price_couple']()}),
+							{m['basics.includes_saturdays_guarantee']()}
+						</li>
 					{:else}
-						<li><b>Step In package</b>: €{pricing.stepIn.regular.individual} (individual), €{pricing.stepIn.regular.couple} (couple)</li>
-						<li><b>All In package</b>: €{pricing.allIn.regular.individual} (individual), €{pricing.allIn.regular.couple} (couple), includes Saturday classes & socials and money-back guarantee</li>
+						<li>
+							<b>{m['basics.step_in_package_label']()}</b>: €{pricing.stepIn.regular.individual}
+							({m['basics.price_individual']()}), €{pricing.stepIn.regular.couple}
+							({m['basics.price_couple']()})
+						</li>
+						<li>
+							<b>{m['basics.all_in_package_label']()}</b>: €{pricing.allIn.regular.individual}
+							({m['basics.price_individual']()}), €{pricing.allIn.regular.couple}
+							({m['basics.price_couple']()}), {m['basics.includes_saturdays_guarantee']()}
+						</li>
 					{/if}
-					<li>Lower prices for couple registration</li>
-					<li class="font-medium text-green-800">Epassi &amp; Edenred accepted</li>
+					<li>{m['basics.lower_couple_prices']()}</li>
+					<li class="font-medium text-green-800">{m['basics.epassi_edenred']()}</li>
 					{#if isRegistrationOpen}
-						<li>More details available when choosing package</li>
+						<li>{m['basics.more_details_when_choosing']()}</li>
 					{/if}
 				</ul>
 			</div>
@@ -318,8 +339,8 @@
 <!-- Video Section -->
 <div class="mb-6">
 	<div class="mb-6 text-center">
-		<h3 class="mb-2 text-2xl font-bold text-gray-800">See What It's Like</h3>
-		<p class="text-gray-600">Here's some video from one of our Helsinki socials</p>
+		<h3 class="mb-2 text-2xl font-bold text-gray-800">{m['basics.video_title']()}</h3>
+		<p class="text-gray-600">{m['basics.video_subtitle']()}</p>
 	</div>
 
 	<div class="relative">
@@ -341,10 +362,9 @@
 <div class="mb-6 md:mb-12 md:grid md:grid-cols-2 md:items-center md:gap-8">
 	<div class="mb-4 p-6 md:mb-0">
 		<p class="mb-4 text-lg">
-			Have you ever seen Brazilian Zouk or another couple dance and thought, "That looks amazing...
-			but I could never do that"?
+			{m['basics.story_p1']()}
 		</p>
-		<p class="text-lg font-medium">We're here to prove you wrong&mdash;in the best way.</p>
+		<p class="text-lg font-medium">{m['basics.story_p2']()}</p>
 	</div>
 
 	<div class="flex flex-col items-center">
@@ -356,12 +376,12 @@
 				class="h-auto w-full max-w-sm rounded-xl shadow-2xl md:max-w-md"
 			/>
 		</picture>
-		<p class="mt-4 text-center text-sm text-gray-600">Jukka and Anna &mdash; course teachers</p>
+		<p class="mt-4 text-center text-sm text-gray-600">{m['basics.teachers_caption']()}</p>
 		<button
 			onclick={openTeacherModal}
 			class="mt-2 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-2 text-sm font-medium text-white shadow-md transition-all duration-300 hover:scale-105 hover:from-blue-600 hover:to-blue-700 hover:shadow-lg"
 		>
-			Learn more about your teachers
+			{m['basics.learn_more_teachers']()}
 		</button>
 	</div>
 </div>
@@ -369,10 +389,7 @@
 <!-- Course Description -->
 <div class="mb-12 rounded-xl border bg-white p-6 shadow-lg">
 	<p class="text-lg leading-relaxed">
-		Whether you're a complete beginner, have some experience but social dancing is still a challenge
-		or a dancer from another style, this course is designed to get you confidently social dancing in
-		just eight weeks. No partner needed. No previous experience required. Just curiosity, a
-		willingness to try, and a bit of consistency.
+		{m['basics.course_description']()}
 	</p>
 </div>
 
@@ -380,57 +397,55 @@
 <div class="mb-12">
 	<h2 class="mb-6 text-center text-2xl font-bold md:text-3xl">
 		<span class="mr-3 inline-block rounded-full bg-green-100 p-2">🎁</span>
-		What You'll Get
+		{m['basics.what_you_get_title']()}
 	</h2>
 
 	<div class="grid gap-6 md:grid-cols-2">
 		<div class="rounded-xl border border-green-200 bg-green-50 p-6">
-			<h3 class="mb-3 font-bold text-green-800">📚 Core Learning</h3>
+			<h3 class="mb-3 font-bold text-green-800">📚 {m['basics.core_learning_title']()}</h3>
 			<ul class="space-y-2 text-green-700">
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span><b>8 structured weekly classes</b> (1.5 hours each, Mondays)</span>
+					<span>{m['basics.core_classes']()}</span>
 				</li>
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span
-						><b>Structured learning</b> &mdash; basics, variations and techniques selected to be useful
-						for social dancing</span
-					>
+					<span>{m['basics.core_structured']()}</span>
 				</li>
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span><b>Recap & practice videos</b> after each class</span>
+					<span>{m['basics.core_recap']()}</span>
 				</li>
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span>Bonus <b>practice materials</b></span>
+					<span>{m['basics.core_bonus']()}</span>
 				</li>
 			</ul>
 		</div>
 
 		<div class="rounded-xl border border-blue-200 bg-blue-50 p-6">
-			<h3 class="mb-3 font-bold text-blue-800">🤝 Support</h3>
+			<h3 class="mb-3 font-bold text-blue-800">🤝 {m['basics.support_title']()}</h3>
 			<ul class="space-y-2 text-blue-700">
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span><b>Rotating partners</b> &mdash; no need to bring your own</span>
+					<span>{m['basics.support_rotating']()}</span>
 				</li>
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
 					<span
 						><a href={localizeHref('/community-guidelines')} target="_blank" rel="noopener" class="underline"
-							>Inclusive, welcoming community</a
-						> + WhatsApp group</span
+							>{m['basics.support_community_link']()}</a
+						>
+						{m['basics.support_community_suffix']()}</span
 					>
 				</li>
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span><b>Personalized feedback & confidence-building</b></span>
+					<span>{m['basics.support_feedback']()}</span>
 				</li>
 				<li class="flex items-start">
 					<span class="mr-2">✓</span>
-					<span>Clear guidance on <b>how to start dancing at parties</b></span>
+					<span>{m['basics.support_parties']()}</span>
 				</li>
 			</ul>
 		</div>
@@ -440,199 +455,77 @@
 	<div class="mt-6 rounded-xl border border-purple-200 bg-gradient-to-r from-purple-50 to-pink-50 p-6">
 		<div class="mb-3 flex items-center">
 			<span class="mr-3 text-2xl">⭐</span>
-			<h3 class="font-bold text-purple-800">Optional: All In Package</h3>
+			<h3 class="font-bold text-purple-800">{m['basics.optional_all_in_title']()}</h3>
 		</div>
 		<p class="mb-4 text-purple-700">
-			Want to maximize your learning? Add these extras to your core course:
+			{m['basics.optional_all_in_intro']()}
 		</p>
 		<div class="grid gap-4 md:grid-cols-2">
 			<div class="rounded-lg border border-purple-200 bg-white/50 p-4">
 				<div class="mb-2 flex items-center">
 					<span class="mr-2 text-xl">🎪</span>
-					<span class="font-semibold text-purple-800">Zouk'o'Saturdays</span>
+					<span class="font-semibold text-purple-800">{m['basics.optional_saturdays_title']()}</span>
 				</div>
 				<p class="text-sm text-purple-700">
-					<a href={localizeHref('/zouk-o-saturday')} class="underline">8 additional sessions</a> (1.5 hours of drop-in classes + 1.5 hours of social dancing each)
+					<a href={localizeHref('/zouk-o-saturday')} class="underline"
+						>{m['basics.optional_saturdays_link']()}</a
+					>{m['basics.optional_saturdays_body_after']()}
 				</p>
 			</div>
 			<div class="rounded-lg border border-purple-200 bg-white/50 p-4">
 				<div class="mb-2 flex items-center">
 					<span class="mr-2 text-xl">🛡️</span>
-					<span class="font-semibold text-purple-800">Money-back guarantee</span>
+					<span class="font-semibold text-purple-800">{m['basics.optional_guarantee_title']()}</span>
 				</div>
 				<p class="text-sm text-purple-700">
-					If you show up, do the work, and still don't feel able to dance socially, we'll refund you in full.
+					{m['basics.optional_guarantee_body']()}
 				</p>
 			</div>
 		</div>
 	</div>
 </div>
 
-<!-- Who It's For Section
-<div class="mb-12">
-	<h2 class="mb-6 text-center text-2xl font-bold md:text-3xl">
-		<span class="mr-3 inline-block rounded-full bg-purple-100 p-2">🙋</span>
-		Who It's For
-	</h2>
-
-	<div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-		<div class="rounded-lg border border-purple-200 bg-purple-50 p-4 text-center">
-			<div class="mb-2 text-2xl">🆕</div>
-			<p class="mb-2 font-medium text-purple-800">Total beginners</p>
-			<p class="text-sm text-purple-700">With no dance experience whatsoever</p>
-		</div>
-		<div class="rounded-lg border border-purple-200 bg-purple-50 p-4 text-center">
-			<div class="mb-2 text-2xl">💃</div>
-			<p class="mb-2 font-medium text-purple-800">Other dance styles</p>
-			<p class="text-sm text-purple-700">Social dancers from salsa, bachata, tango, etc.</p>
-		</div>
-		<div class="rounded-lg border border-purple-200 bg-purple-50 p-4 text-center">
-			<div class="mb-2 text-2xl">🌟</div>
-			<p class="mb-2 font-medium text-purple-800">Confidence seekers</p>
-			<p class="text-sm text-purple-700">Wanting to improve movement and self-assurance</p>
-		</div>
-		<div class="rounded-lg border border-purple-200 bg-purple-50 p-4 text-center">
-			<div class="mb-2 text-2xl">👥</div>
-			<p class="mb-2 font-medium text-purple-800">Community enthusiasts</p>
-			<p class="text-sm text-purple-700">Looking for a fun, low-pressure way to meet others</p>
-		</div>
-		<div class="rounded-lg border border-purple-200 bg-purple-50 p-4 text-center">
-			<div class="mb-2 text-2xl">📱</div>
-			<p class="mb-2 font-medium text-purple-800">Screen time refugees</p>
-			<p class="text-sm text-purple-700">
-				Fed up with all the screen time, wanting to move in real life
-			</p>
-		</div>
-		<div class="rounded-lg border border-purple-200 bg-purple-50 p-4 text-center">
-			<div class="mb-2 text-2xl">❤️</div>
-			<p class="mb-2 font-medium text-purple-800">Connection seekers</p>
-			<p class="text-sm text-purple-700">Craving meaningful human interaction and expression</p>
-		</div>
-	</div>
-</div> -->
-
 <!-- Philosophy Section -->
 <div class="mb-12 rounded-xl bg-gradient-to-r from-pink-50 to-purple-50 p-8 text-center">
 	<p class="mb-4 text-lg font-medium">
-		We believe partner dance—and Brazilian Zouk in particular—is more than just steps. It's about
-		connection, expression, and community.
+		{m['basics.philosophy_p1']()}
 	</p>
 	<p class="text-lg">
-		This course is our way of bringing people together, inviting new people into our dance scene,
-		and doing things differently.
+		{m['basics.philosophy_p2']()}
 	</p>
 </div>
-
-
-<!-- Pricing Section
-<div class="mb-12">
-	<h2 class="mb-6 text-center text-2xl font-bold md:text-3xl">
-		<span class="mr-3 inline-block rounded-full bg-green-100 p-2">💰</span>
-		Pricing & Value
-	</h2>
-
-	<div class="mb-6 rounded-xl border border-green-200 bg-green-50 p-6">
-		<h3 class="mb-4 text-center font-bold text-green-800">What's Included</h3>
-		<div class="grid gap-6 md:grid-cols-2">
-			<div class="text-center">
-				<div class="mb-2 text-3xl font-bold text-green-600">9</div>
-				<div class="text-green-700">Hours of course classes on Mondays</div>
-			</div>
-			<div class="text-center">
-				<div class="mb-2 text-3xl font-bold text-green-600">15</div>
-				<div class="text-green-700">
-					Extra <a href={localizeHref('/zouk-o-saturday')} target="_blank" rel="noopener" class="underline"
-						>Zouk'o'Saturday</a
-					> drop-in and social dancing hours
-				</div>
-			</div>
-		</div>
-	</div>
-
-
-	<div class="mb-6 grid gap-6 md:grid-cols-3">
-		<div class="rounded-xl border border-gray-200 bg-white p-6 text-center">
-			<h3 class="mb-3 font-bold text-gray-800">Regular Price</h3>
-			<div class="text-2xl font-bold text-gray-800">€300</div>
-		</div>
-		<div class="rounded-xl border border-gray-200 bg-white p-6 text-center">
-			<h3 class="mb-3 font-bold text-gray-800">Couple Price</h3>
-			<div class="mb-1 text-sm text-gray-600">(Two people together)</div>
-			<div class="text-2xl font-bold text-gray-800">€540</div>
-		</div>
-	</div>
-
-	<Accordion
-		title="Value Breakdown *"
-		analyticsEvent="ValueBreakdownAccordionOpen"
-		buttonClass="bg-gradient-to-r from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200"
-		contentClass="bg-blue-50"
-		titleClass="text-lg font-semibold text-blue-800"
-	>
-		<div class="grid gap-4 md:grid-cols-3">
-			<div class="text-center">
-				<div class="mb-1 text-2xl font-bold text-blue-600">24</div>
-				<div class="text-sm text-blue-700">Total Hours</div>
-			</div>
-			<div class="text-center">
-				<div class="mb-1 text-2xl font-bold text-blue-600">€12.50</div>
-				<div class="text-sm text-blue-700">Per Hour (Regular)</div>
-			</div>
-		</div>
-		<div class="mt-4 text-center text-sm text-blue-600">
-			* Value breakdown doesn't account for things like practice materials or money-back guarantee.
-		</div>
-	</Accordion>
-</div>
-
-<hr class="my-12 border-gray-300" />
--->
 
 <!-- Ready to Join Section -->
 <div id={BASICS_REGISTRATION_HASH} class="mb-12 text-center">
 	<h2 class="mb-6 text-2xl font-bold md:text-3xl">
 		<span class="mr-3 inline-block rounded-full bg-purple-100 p-2">🔗</span>
-		Ready to Join?
+		{m['basics.ready_title']()}
 	</h2>
 
 	<div class="mb-6 rounded-xl border border-green-200 bg-green-50 p-4">
 		<p class="font-medium text-green-800">
-			Epassi &amp; Edenred accepted —
-			<a href="mailto:jukka@zoukzerotohero.com" class="underline">email us</a>
-			for payment details.
+			{m['basics.epassi_banner_before']()}
+			<a href="mailto:jukka@zoukzerotohero.com" class="underline">{m['basics.epassi_banner_email']()}</a>
+			{m['basics.epassi_banner_after']()}
 		</p>
 	</div>
 
 	{#if !isRegistrationOpen}
 		<div class="mb-8 rounded-xl border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 p-8">
-			<p class="mb-4 text-2xl font-bold text-blue-800">Registration will open soon!</p>
+			<p class="mb-4 text-2xl font-bold text-blue-800">{m['basics.registration_opens_soon']()}</p>
 		</div>
 	{:else}
-	<!--
-	<div
-		class="mb-8 rounded-xl border border-purple-200 bg-gradient-to-r from-purple-50 to-pink-50 p-8"
-	>
-		<p class="mb-4 text-lg font-medium">Make this the moment you finally start dancing.</p>
-		<p class="mb-4 text-lg">
-			Join the course, show up, and if it's not working for you&mdash;we'll make it right.
-		</p>
-		<p class="text-lg">
-			Due to space limitations, places are limited.
-		</p>
-	</div>
-	-->
-
 	<!-- Step 1: Choose Your Role -->
 	{#if !selectedRole}
 		<div class="mb-8">
-			<h3 class="mb-6 text-xl font-bold text-gray-800">Step 1: Choose Your Role</h3>
+			<h3 class="mb-6 text-xl font-bold text-gray-800">{m['basics.step1_title']()}</h3>
 			<div class="mx-auto flex max-w-4xl flex-col justify-center gap-4 md:flex-row">
 				<button
 					onclick={() => selectRole('leader')}
 					class="group plausible-event-name=LeaderRoleClick relative overflow-hidden rounded-full bg-gradient-to-r from-blue-500 to-blue-600 px-12 py-4 font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:from-blue-600 hover:to-blue-700 hover:shadow-2xl"
 				>
 					<span class="relative z-10 flex items-center justify-center">
-						👉 &nbsp;Register as Leader
+						👉 &nbsp;{m['basics.register_as_leader']()}
 					</span>
 					<div
 						class="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 opacity-0 transition-opacity group-hover:opacity-100"
@@ -644,7 +537,7 @@
 					class="group plausible-event-name=FollowerRoleClick relative overflow-hidden rounded-full bg-gradient-to-r from-purple-500 to-purple-600 px-12 py-4 font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:from-purple-600 hover:to-purple-700 hover:shadow-2xl"
 				>
 					<span class="relative z-10 flex items-center justify-center">
-						👉 &nbsp;Register as Follower
+						👉 &nbsp;{m['basics.register_as_follower']()}
 					</span>
 				</button>
 
@@ -653,7 +546,7 @@
 					class="group plausible-event-name=CoupleRoleClick relative overflow-hidden rounded-full bg-gradient-to-r from-green-500 to-green-600 px-12 py-4 font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:from-green-600 hover:to-green-700 hover:shadow-2xl"
 				>
 					<span class="relative z-10 flex items-center justify-center">
-						👉 &nbsp;Register as Couple
+						👉 &nbsp;{m['basics.register_as_couple']()}
 					</span>
 				</button>
 			</div>
@@ -668,20 +561,20 @@
 					onclick={resetSelections}
 					class="mr-4 text-sm text-gray-500 hover:text-gray-700 underline"
 				>
-					← Back to role selection
+					{m['basics.back_to_role']()}
 				</button>
 				<h3 class="text-xl font-bold text-gray-800">
-					Step 2: Choose Your Package for {selectedRole === 'couple' ? 'Couple' : selectedRole === 'leader' ? 'Leader' : 'Follower'} Registration
+					{m['basics.step2_title']({ role: roleLabel(selectedRole) })}
 				</h3>
 			</div>
 
 			{#if isEarlyBirdActive}
 				<div class="mb-6 rounded-xl border-2 border-orange-200 bg-gradient-to-r from-orange-50 to-yellow-50 p-4 text-center">
 					<p class="text-lg font-semibold text-orange-800">
-						🎉 Early Bird Pricing Active!
+						🎉 {m['basics.early_bird_active_title']()}
 					</p>
 					<p class="text-sm text-orange-700">
-						Save money by registering by {earlyBirdDeadline}
+						{m['basics.early_bird_active_body']({ deadline: earlyBirdDeadline })}
 					</p>
 				</div>
 			{/if}
@@ -690,7 +583,7 @@
 				<!-- Step In Package -->
 				<div class="flex flex-col rounded-xl border-2 border-gray-200 bg-white p-6 text-left transition-all duration-300 hover:border-blue-300 hover:shadow-lg">
 					<div class="mb-4">
-						<h4 class="text-2xl font-bold text-gray-800">Step In</h4>
+						<h4 class="text-2xl font-bold text-gray-800">{m['basics.package_step_in']()}</h4>
 						{#if isEarlyBirdActive}
 							<div class="mb-2">
 								<div class="text-3xl font-bold text-blue-600">
@@ -698,7 +591,7 @@
 								</div>
 								<div class="text-lg text-gray-500">
 									<span class="line-through">€{selectedRole === 'couple' ? pricing.stepIn.regular.couple : pricing.stepIn.regular.individual}</span>
-									<span class="ml-2 text-sm text-green-600 font-semibold">Early Bird Price</span>
+									<span class="ml-2 text-sm text-green-600 font-semibold">{m['basics.early_bird_price_label']()}</span>
 								</div>
 							</div>
 						{:else}
@@ -710,30 +603,29 @@
 					<ul class="mb-6 space-y-2 text-gray-700">
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							Weekly Monday classes (8 weeks)
+							{m['basics.step_in_feature_classes']()}
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							Recap materials &mdash; videos and materials to help you practice what you learn in classes
+							{m['basics.step_in_feature_recap']()}
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							Bonus materials &mdash; additional videos and materials that go beyond what is taught in classes. If you want to go deeper and learn more at home,
-							we're happy to help you out.
+							{m['basics.step_in_feature_bonus']()}
 						</li>
 					</ul>
 					<button
 						onclick={() => selectPackage('step-in')}
 						class="mt-auto w-full rounded-full bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:from-blue-600 hover:to-blue-700 hover:shadow-xl plausible-event-name=StepInPackageClick"
 					>
-						Choose Step In
+						{m['basics.choose_step_in']()}
 					</button>
 				</div>
 
 				<!-- All In Package -->
 				<div class="flex flex-col rounded-xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 p-6 text-left transition-all duration-300 hover:border-purple-300 hover:shadow-lg relative">
 					<div class="mb-4">
-						<h4 class="text-2xl font-bold text-gray-800">All In</h4>
+						<h4 class="text-2xl font-bold text-gray-800">{m['basics.package_all_in']()}</h4>
 						{#if isEarlyBirdActive}
 							<div class="mb-2">
 								<div class="text-3xl font-bold text-purple-600">
@@ -741,7 +633,7 @@
 								</div>
 								<div class="text-lg text-gray-500">
 									<span class="line-through">€{selectedRole === 'couple' ? pricing.allIn.regular.couple : pricing.allIn.regular.individual}</span>
-									<span class="ml-2 text-sm text-green-600 font-semibold">Early Bird Price</span>
+									<span class="ml-2 text-sm text-green-600 font-semibold">{m['basics.early_bird_price_label']()}</span>
 								</div>
 							</div>
 						{:else}
@@ -753,22 +645,26 @@
 					<ul class="mb-6 space-y-2 text-gray-700">
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							Everything in Step In
+							{m['basics.all_in_feature_everything']()}
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							<span><a href={localizeHref('/zouk-o-saturday')} target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a> (8 additional sessions)</span>
+							<span
+								><a href={localizeHref('/zouk-o-saturday')} target="_blank" rel="noopener" class="underline"
+									>{m['basics.all_in_feature_saturdays_link']()}</a
+								>{m['basics.all_in_feature_saturdays_after']()}</span
+							>
 						</li>
 						<li class="flex items-start">
 							<span class="mr-2 text-green-500">✓</span>
-							Money-back guarantee &mdash; If you attend all the Mondays and at least two of the Zouk'o'Saturdays, but still don't feel able to dance socially, we'll refund you in full.
+							{m['basics.all_in_feature_guarantee']()}
 						</li>
 					</ul>
 					<button
 						onclick={() => selectPackage('all-in')}
 						class="mt-auto w-full rounded-full bg-gradient-to-r from-purple-500 to-purple-600 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:from-purple-600 hover:to-purple-700 hover:shadow-xl plausible-event-name=AllInPackageClick"
 					>
-						Choose All In
+						{m['basics.choose_all_in']()}
 					</button>
 				</div>
 			</div>
@@ -783,14 +679,17 @@
 					onclick={resetSelections}
 					class="mr-4 text-sm text-gray-500 hover:text-gray-700 underline"
 				>
-					← Back to package selection
+					{m['basics.back_to_package']()}
 				</button>
-				<h3 class="text-xl font-bold text-gray-800">Complete Your Registration</h3>
+				<h3 class="text-xl font-bold text-gray-800">{m['basics.complete_registration_title']()}</h3>
 			</div>
 
 			<div class="mb-6 rounded-xl border border-green-200 bg-green-50 p-6">
 				<p class="mb-2 text-lg font-medium text-green-800">
-					{selectedRole === 'couple' ? 'Couple' : selectedRole === 'leader' ? 'Leader' : 'Follower'} Registration - {selectedPackage === 'step-in' ? 'Step In' : 'All In'} Package
+					{m['basics.registration_summary']({
+						role: roleLabel(selectedRole),
+						packageName: packageLabel(selectedPackage)
+					})}
 				</p>
 				{#if isEarlyBirdActive}
 					<div class="mb-2">
@@ -801,10 +700,17 @@
 							}
 						</p>
 						<p class="text-sm text-green-700">
-							Early Bird Price (Save €{selectedRole === 'couple' ?
-								(selectedPackage === 'step-in' ? pricing.stepIn.regular.couple - pricing.stepIn.earlyBird.couple : pricing.allIn.regular.couple - pricing.allIn.earlyBird.couple) :
-								(selectedPackage === 'step-in' ? pricing.stepIn.regular.individual - pricing.stepIn.earlyBird.individual : pricing.allIn.regular.individual - pricing.allIn.earlyBird.individual)
-							}!)
+							{m['basics.early_bird_save']({
+								amount: String(
+									selectedRole === 'couple'
+										? selectedPackage === 'step-in'
+											? pricing.stepIn.regular.couple - pricing.stepIn.earlyBird.couple
+											: pricing.allIn.regular.couple - pricing.allIn.earlyBird.couple
+										: selectedPackage === 'step-in'
+											? pricing.stepIn.regular.individual - pricing.stepIn.earlyBird.individual
+											: pricing.allIn.regular.individual - pricing.allIn.earlyBird.individual
+								)
+							})}
 						</p>
 					</div>
 				{:else}
@@ -824,7 +730,7 @@
 				class="group plausible-event-name=FinalRegistrationClick relative mx-auto block max-w-md overflow-hidden rounded-full bg-gradient-to-r from-green-500 to-green-600 px-12 py-4 font-bold text-white shadow-xl transition-all duration-300 hover:scale-105 hover:from-green-600 hover:to-green-700 hover:shadow-2xl"
 			>
 				<span class="relative z-10 flex items-center justify-center">
-					👉 &nbsp;&nbsp;Complete Registration
+					👉 &nbsp;&nbsp;{m['basics.complete_registration']()}
 				</span>
 				<div
 					class="absolute inset-0 bg-gradient-to-r from-green-600 to-green-700 opacity-0 transition-opacity group-hover:opacity-100"
@@ -836,24 +742,21 @@
 </div>
 
 <!-- Leader/Follower Accordion -->
-<Accordion title="Leader? Follower? What are those?" analyticsEvent="LeaderFollowerAccordionOpen">
+<Accordion title={m['basics.leader_follower_accordion_title']()} analyticsEvent="LeaderFollowerAccordionOpen">
 	<p class="mb-4 text-lg">
-		In partner dances like Brazilian Zouk, there are two roles that work together to create the
-		dance: leader and follower.
+		{m['basics.leader_follower_p1']()}
 	</p>
 	<p class="text-lg">
-		Traditionally, the leader has been a man and the follower a woman. But nowadays, it's not that
-		unusual for a woman to dance as a leader or a man to dance as a follower. Feel free to register
-		as either role, regardless of your gender.
+		{m['basics.leader_follower_p2']()}
 	</p>
 </Accordion>
 
 <!-- Teacher Modal -->
-<Modal isOpen={isTeacherModalOpen} title="Meet Your Teachers" size="xl" on:close={closeTeacherModal}>
+<Modal isOpen={isTeacherModalOpen} title={m['basics.teachers_modal_title']()} size="xl" on:close={closeTeacherModal}>
 	<!-- Teacher Introduction Video -->
 	<div class="mb-8">
 		<div class="mb-4 text-center">
-			<h4 class="mb-2 text-lg font-semibold text-gray-800">Get to know Jukka and Anna</h4>
+			<h4 class="mb-2 text-lg font-semibold text-gray-800">{m['basics.teachers_modal_video_heading']()}</h4>
 		</div>
 		<div class="relative">
 			<iframe
@@ -861,7 +764,7 @@
 				style="aspect-ratio: 9/16;"
 				width="100%"
 				src="https://www.youtube.com/embed/Vx7Wm4mq9Qw?si=2_LukWGlPQeiNVja&modestbranding=1&showinfo=0"
-				title="Meet Your Teachers - Jukka and Anna"
+				title={m['basics.teachers_modal_video_title']()}
 				frameborder="0"
 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 				referrerpolicy="strict-origin-when-cross-origin"
@@ -873,106 +776,74 @@
 	<section class="space-y-12">
 		<Introduction imgSrc={jukka} imgAlt="Jukka" name="Jukka Välimaa" alwaysExpanded>
 			<p class="mb-2">
-				Jukka is the main organizer for Zouk Zero to Hero. He started learning Brazilian Zouk in
-				2010, never stopped, and does not intend to stop. The craft and the art of the dance - and
-				of teaching the dance - is endlessly fascinating to him.
+				{m['who_are_we.jukka_1']()}
 			</p>
 			<p class="mb-2">
-				His main teachers have been Freddy and Andressa, and he taught for many years at Helsinki
-				Dance Central. He teaches mostly in Helsinki, but has also taught in many other European
-				countries over the years.
+				{m['who_are_we.jukka_2']()}
 			</p>
 		</Introduction>
 
 		<Introduction imgSrc={anna} imgAlt="Anna" name="Anna Zahrmann" alwaysExpanded>
 			<p class="mb-2">
-				Anna caught the Brazilian Zouk bug in 2020 (thanks, Jukka and Kristina!) — and quickly found
-				herself hooked. Inspired by the creativity and freedom the dance offers, what began as a
-				hobby soon grew into a deep passion. She started her journey learning from Jukka & Kristina
-				and Freddy & Andressa, and later traveled across Europe to study with top international
-				teachers and immerse herself in the global Zouk community.
+				{m['who_are_we.anna_1']()}
 			</p>
 			<p class="mb-2">
-				Over time, Anna transitioned from student to assistant, and now teaches and organizes events
-				in the local Zouk scene.
+				{m['who_are_we.anna_2']()}
 			</p>
 		</Introduction>
 	</section>
 </Modal>
 
-<!-- Zouk'o'Saturdays Accordion
-<Accordion
-	title="Do I need to go to all the included Saturdays?"
-	analyticsEvent="ZoukSaturdaysAccordionOpen"
->
-	<p class="mb-2 text-lg">
-		No. You don't have to attend all the
-		<a href={localizeHref('/zouk-o-saturday')} target="_blank" rel="noopener" class="underline">Zouk'o'Saturdays</a
-		>. They are included, but how many you attend is up to you.
-	</p>
-
-	<p class="text-lg">
-		That said, we encourage you to go to as many as you can! When learning a new skill, the more
-		practice you get, the better. Also, our money-back guarantee only applies if you attend at least
-		two of them.
-	</p>
-</Accordion> -->
-
 <!-- Can I benefit Accordion -->
 <Accordion
-	title="I've attended many Brazilian Zouk drop-in classes already. Can I benefit from this course?"
+	title={m['basics.can_benefit_accordion_title']()}
 	analyticsEvent="CanIBenefitAccordionOpen"
 >
 	<p class="mb-2 text-lg">
-		Yes. Drop-in classes can be great for getting a feel for the dance, but they don't usually go
-		deep into details or technique.
+		{m['basics.can_benefit_p1']()}
 	</p>
 	<p class="mb-2 text-lg">
-		Usually, when we teach introductory drop-in classes, we teach enough basics for people to get
-		by, but there is no time to go deep. It's not that we wouldn't like to, but we have to move fast for
-		the class to fit everyone.
+		{m['basics.can_benefit_p2']()}
 	</p>
 
 	<p class="mb-2 text-lg">
-		In this course, we will work not only on teaching you enough basics to dance, but also on making
-		those basics work as well possible. This will improve your dance more in the short
-		and long run than just collecting new moves.
+		{m['basics.can_benefit_p3']()}
 	</p>
 	<p class="text-lg">
-		You may want to check out this article by Jukka that went viral in the global Zouk community more than 10 years ago:
+		{m['basics.can_benefit_p4_before']()}
 		<a
 			href="https://zouksidedown.wordpress.com/2014/04/20/zouk-back-to-basics/"
 			target="_blank"
 			rel="noopener"
 			class="underline"
 		>
-			Zouk: Back to Basics (2014)
+			{m['basics.can_benefit_article_link']()}
 		</a>
 	</p>
 </Accordion>
 
 <!-- Epassi / Edenred Accordion -->
 <Accordion
-	title="Can I pay with Epassi or Edenred vouchers?"
+	title={m['basics.epassi_accordion_title']()}
 	analyticsEvent="EpassiEdenredAccordionOpen"
 >
 	<p class="mb-2 text-lg">
-		Yep! Email
+		{m['basics.epassi_accordion_body_before']()}
 		<a href="mailto:jukka@zoukzerotohero.com" class="underline">jukka@zoukzerotohero.com</a>
-		for details.
+		{m['basics.epassi_accordion_body_after']()}
 	</p>
 </Accordion>
 
 <!-- Contact Information -->
 <p class="mb-4 text-center text-gray-600">
-	Any more questions? Contact us at
-	<a href="mailto:jukka@zoukzerotohero.com" class="underline">via email</a>
-	or
+	{m['basics.contact_before']()}
+	<a href="mailto:jukka@zoukzerotohero.com" class="underline">{m['basics.contact_email']()}</a>
+	{m['basics.contact_or']()}
 	<a
 		href="https://www.facebook.com/profile.php?id=61551733333069"
 		target="_blank"
 		rel="noopener"
-		class="underline">with Facebook Messenger</a
+		class="underline">{m['basics.contact_facebook']()}</a
 	>.
 </p>
 
@@ -980,7 +851,7 @@
 	class="mb-24 rounded-xl border border-green-200 bg-gradient-to-r from-green-50 to-blue-50 p-8 text-center md:mb-12"
 >
 	<div class="mb-6 text-center"></div>
-	<p class="mb-2 text-3xl font-bold text-green-800">🙌 See you in class! 🙌</p>
+	<p class="mb-2 text-3xl font-bold text-green-800">🙌 {m['basics.see_you']()} 🙌</p>
 </div>
 
 <!-- Sticky mobile CTA -->
@@ -993,7 +864,7 @@
 				onclick={scrollToRegistration}
 				class="plausible-event-name=MobileCTAClick w-full rounded-full bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-3 text-center text-sm font-bold text-white shadow-md transition-all duration-300 hover:scale-105 hover:from-blue-600 hover:to-blue-700 hover:shadow-lg"
 			>
-				Register now
+				{m['basics.register_now_mobile']()}
 			</button>
 		</div>
 	</div>
