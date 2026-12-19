@@ -74,8 +74,9 @@ describe('basics course bilingual copy', () => {
 		const { readFileSync } = await import('node:fs');
 		const fi = JSON.parse(readFileSync(join(process.cwd(), 'messages/fi.json'), 'utf8'));
 		expect(fi.beginners_course_requirements).toBe(EXACT_NO_PARTNER_PHRASE);
-		expect(fi.basics.benefit_no_partner).toBe(EXACT_NO_PARTNER_PHRASE);
-		expect(fi.basics.benefit_no_experience).toBe(EXACT_NO_PARTNER_PHRASE);
+		// Hero is a 3-column grid — short distinct labels, not the combined phrase twice.
+		expect(fi.basics.benefit_no_partner).toBe('Omaa tanssiparia ei tarvita');
+		expect(fi.basics.benefit_no_experience).toBe('Aiempaa tanssikokemusta ei tarvita');
 		expect(fi.basics.course_description).toContain(EXACT_NO_PARTNER_PHRASE);
 		expect(fi.seo.basics_description).toContain(EXACT_NO_PARTNER_PHRASE);
 		expect(fi.seo.basics_og_description).toContain(EXACT_NO_PARTNER_PHRASE);
