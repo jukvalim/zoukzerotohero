@@ -40,30 +40,17 @@
 
 <h2 class="mb-4 mt-8 text-xl font-bold md:text-2xl">{m['zouk_o_saturday.schedule_title']()}</h2>
 <ul class="mb-4 list-disc space-y-3 pl-5 text-gray-800">
-	<li>
-		<span class="font-semibold">{m['zouk_o_saturday.schedule_beginner_time']()}</span>
-		— {m['zouk_o_saturday.schedule_beginner_label']()}.
-		{m['zouk_o_saturday.schedule_beginner_desc']()}
-	</li>
-	<li>
-		<span class="font-semibold">{m['zouk_o_saturday.schedule_second_time']()}</span>
-		— {m['zouk_o_saturday.schedule_second_label']()}.
-		{m['zouk_o_saturday.schedule_second_desc']()}
-	</li>
-	<li>
-		<span class="font-semibold">{m['zouk_o_saturday.schedule_social_time']()}</span>
-		— {m['zouk_o_saturday.schedule_social_label']()}.
-		{m['zouk_o_saturday.schedule_social_desc']()}
-	</li>
+	<li>{m['zouk_o_saturday.schedule_beginner']()}</li>
+	<li>{m['zouk_o_saturday.schedule_second']()}</li>
+	<li>{m['zouk_o_saturday.schedule_social']()}</li>
 </ul>
 
 <h2 class="mb-4 mt-8 text-xl font-bold md:text-2xl">{m['zouk_o_saturday.prices_title']()}</h2>
-<ul class="mb-2 list-disc space-y-1 pl-5 text-gray-800">
+<ul class="mb-4 list-disc space-y-1 pl-5 text-gray-800">
 	<li>{m['zouk_o_saturday.price_one_class']()}</li>
 	<li>{m['zouk_o_saturday.price_two_classes']()}</li>
 	<li>{m['zouk_o_saturday.price_social_only']()}</li>
 </ul>
-<p class="mb-4 text-gray-800">{m['zouk_o_saturday.price_social_free']()}</p>
 
 <h2 class="mb-4 mt-8 text-xl font-bold md:text-2xl">{m['zouk_o_saturday.payment_title']()}</h2>
 <p class="mb-4">{m['zouk_o_saturday.payment_desc']()}</p>
@@ -71,14 +58,12 @@
 <h2 class="mb-4 mt-8 text-xl font-bold md:text-2xl">{m['zouk_o_saturday.how_title']()}</h2>
 <ul class="mb-4 list-disc space-y-1 pl-5 text-gray-800">
 	<li>{m['zouk_o_saturday.how_drop_in']()}</li>
-	<li>{m['zouk_o_saturday.how_saturdays']()}</li>
-	<li>{m['zouk_o_saturday.how_no_partner']()}</li>
+	<li>{m['zouk_o_saturday.how_details']()}</li>
 </ul>
 
 <h2 class="mb-4 mt-8 text-xl font-bold md:text-2xl">{m['zouk_o_saturday.location_title']()}</h2>
-<p class="mb-1 font-semibold">{m['zouk_o_saturday.location_name']()}</p>
 <p class="mb-1">{m['zouk_o_saturday.location_address']()}</p>
-<p class="mb-4">{m['zouk_o_saturday.location_entrance']()}</p>
+<p class="mb-4">{m['zouk_o_saturday.location_details']()}</p>
 
 <div class="mb-8 mt-8 rounded-xl border-2 border-orange-200 bg-gradient-to-r from-orange-50 to-yellow-50 p-4">
 	<p class="mb-2 text-lg font-bold text-orange-800">{m['zouk_o_saturday.basics_title']()}</p>
